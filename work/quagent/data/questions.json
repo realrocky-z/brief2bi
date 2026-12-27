@@ -1,0 +1,885 @@
+[
+ {
+  "id": "Q01",
+  "category": "规模",
+  "difficulty": "easy",
+  "skill": "多表联结+聚合",
+  "expect_columns": [
+   "city",
+   "orders",
+   "net_gmv"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "city",
+   "orders",
+   "net_gmv"
+  ],
+  "golden_rows": [
+   [
+    "Singapore",
+    3355,
+    81707.41
+   ],
+   [
+    "Bangkok",
+    2867,
+    69523.6
+   ],
+   [
+    "Jakarta",
+    2337,
+    58227.6
+   ],
+   [
+    "Kuala Lumpur",
+    2227,
+    54009.21
+   ],
+   [
+    "Ho Chi Minh City",
+    1457,
+    35859.14
+   ],
+   [
+    "Manila",
+    1044,
+    25555.26
+   ]
+  ]
+ },
+ {
+  "id": "Q02",
+  "category": "规模",
+  "difficulty": "easy",
+  "skill": "聚合",
+  "expect_columns": [
+   "aov"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "aov"
+  ],
+  "golden_rows": [
+   [
+    24.45
+   ]
+  ]
+ },
+ {
+  "id": "Q03",
+  "category": "规模",
+  "difficulty": "easy",
+  "skill": "日期分组",
+  "expect_columns": [
+   "d",
+   "orders"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "d",
+   "orders"
+  ],
+  "golden_rows": [
+   [
+    "2026-10-05",
+    1810
+   ],
+   [
+    "2026-10-06",
+    1886
+   ],
+   [
+    "2026-10-07",
+    1857
+   ],
+   [
+    "2026-10-08",
+    1958
+   ],
+   [
+    "2026-10-09",
+    1953
+   ],
+   [
+    "2026-10-10",
+    2009
+   ],
+   [
+    "2026-10-11",
+    1876
+   ],
+   [
+    "2026-10-12",
+    2194
+   ],
+   [
+    "2026-10-13",
+    2042
+   ],
+   [
+    "2026-10-14",
+    2101
+   ],
+   [
+    "2026-10-15",
+    2169
+   ],
+   [
+    "2026-10-16",
+    2151
+   ],
+   [
+    "2026-10-17",
+    2179
+   ],
+   [
+    "2026-10-18",
+    2273
+   ],
+   [
+    "2026-10-19",
+    2443
+   ],
+   [
+    "2026-10-20",
+    2357
+   ],
+   [
+    "2026-10-21",
+    2357
+   ],
+   [
+    "2026-10-22",
+    2487
+   ],
+   [
+    "2026-10-23",
+    2519
+   ],
+   [
+    "2026-10-24",
+    2524
+   ],
+   [
+    "2026-10-25",
+    2199
+   ],
+   [
+    "2026-10-26",
+    2154
+   ],
+   [
+    "2026-10-27",
+    2169
+   ],
+   [
+    "2026-10-28",
+    2138
+   ],
+   [
+    "2026-10-29",
+    2244
+   ],
+   [
+    "2026-10-30",
+    2153
+   ],
+   [
+    "2026-10-31",
+    2098
+   ]
+  ]
+ },
+ {
+  "id": "Q04",
+  "category": "新客",
+  "difficulty": "medium",
+  "skill": "条件聚合",
+  "expect_columns": [
+   "city",
+   "new_user_orders",
+   "new_ratio"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "city",
+   "new_user_orders",
+   "new_ratio"
+  ],
+  "golden_rows": [
+   [
+    "Bangkok",
+    73,
+    0.0255
+   ],
+   [
+    "Singapore",
+    82,
+    0.0244
+   ],
+   [
+    "Manila",
+    23,
+    0.022
+   ],
+   [
+    "Kuala Lumpur",
+    48,
+    0.0216
+   ],
+   [
+    "Ho Chi Minh City",
+    24,
+    0.0165
+   ],
+   [
+    "Jakarta",
+    26,
+    0.0111
+   ]
+  ]
+ },
+ {
+  "id": "Q05",
+  "category": "新客",
+  "difficulty": "hard",
+  "skill": "子查询+时间窗",
+  "expect_columns": [
+   "new_users",
+   "ordered_7d",
+   "rate"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "new_users",
+   "ordered_7d",
+   "rate"
+  ],
+  "golden_rows": [
+   [
+    994,
+    654,
+    0.6579
+   ]
+  ]
+ },
+ {
+  "id": "Q06",
+  "category": "新客",
+  "difficulty": "medium",
+  "skill": "分组后二次聚合",
+  "expect_columns": [
+   "buyers",
+   "repeat_buyers",
+   "repeat_rate"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "buyers",
+   "repeat_buyers",
+   "repeat_rate"
+  ],
+  "golden_rows": [
+   [
+    2851,
+    2480,
+    0.8699
+   ]
+  ]
+ },
+ {
+  "id": "Q07",
+  "category": "优惠券",
+  "difficulty": "medium",
+  "skill": "条件聚合",
+  "expect_columns": [
+   "campaign",
+   "issued",
+   "used",
+   "use_rate"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "campaign",
+   "issued",
+   "used",
+   "use_rate"
+  ],
+  "golden_rows": [
+   [
+    "festival",
+    7090,
+    5671,
+    0.7999
+   ],
+   [
+    "new_user",
+    7974,
+    6360,
+    0.7976
+   ],
+   [
+    "retention",
+    5086,
+    4035,
+    0.7934
+   ]
+  ]
+ },
+ {
+  "id": "Q08",
+  "category": "优惠券",
+  "difficulty": "hard",
+  "skill": "时间差+联结",
+  "expect_columns": [
+   "users"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "users"
+  ],
+  "golden_rows": [
+   [
+    150
+   ]
+  ]
+ },
+ {
+  "id": "Q09",
+  "category": "优惠券",
+  "difficulty": "medium",
+  "skill": "联结+聚合",
+  "expect_columns": [
+   "campaign",
+   "orders",
+   "discount_share"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "campaign",
+   "orders",
+   "discount_share"
+  ],
+  "golden_rows": [
+   [
+    "festival",
+    5671,
+    0.0985
+   ],
+   [
+    "retention",
+    4035,
+    0.0937
+   ],
+   [
+    "new_user",
+    6360,
+    0.093
+   ]
+  ]
+ },
+ {
+  "id": "Q10",
+  "category": "设备",
+  "difficulty": "easy",
+  "skill": "分组+HAVING",
+  "expect_columns": [
+   "device_id",
+   "users"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "device_id",
+   "users"
+  ],
+  "golden_rows": [
+   [
+    "D900001",
+    15
+   ],
+   [
+    "D900002",
+    15
+   ]
+  ]
+ },
+ {
+  "id": "Q11",
+  "category": "设备",
+  "difficulty": "medium",
+  "skill": "条件去重",
+  "expect_columns": [
+   "users",
+   "new_users"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "users",
+   "new_users"
+  ],
+  "golden_rows": [
+   [
+    30,
+    30
+   ]
+  ]
+ },
+ {
+  "id": "Q12",
+  "category": "设备",
+  "difficulty": "medium",
+  "skill": "分组+HAVING",
+  "expect_columns": [
+   "ip_days"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "ip_days"
+  ],
+  "golden_rows": [
+   [
+    14
+   ]
+  ]
+ },
+ {
+  "id": "Q13",
+  "category": "设备",
+  "difficulty": "medium",
+  "skill": "子查询+平均",
+  "expect_columns": [
+   "city",
+   "avg_devices"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "city",
+   "avg_devices"
+  ],
+  "golden_rows": [
+   [
+    "Bangkok",
+    1.17
+   ],
+   [
+    "Singapore",
+    1.16
+   ],
+   [
+    "Manila",
+    1.16
+   ],
+   [
+    "Ho Chi Minh City",
+    1.16
+   ],
+   [
+    "Kuala Lumpur",
+    1.14
+   ],
+   [
+    "Jakarta",
+    1.14
+   ]
+  ]
+ },
+ {
+  "id": "Q14",
+  "category": "骑手",
+  "difficulty": "medium",
+  "skill": "LEFT JOIN+聚合",
+  "expect_columns": [
+   "city",
+   "riders",
+   "orders",
+   "avg_orders"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "city",
+   "riders",
+   "orders",
+   "avg_orders"
+  ],
+  "golden_rows": [
+   [
+    "Bangkok",
+    72,
+    2862,
+    39.75
+   ],
+   [
+    "Singapore",
+    91,
+    3355,
+    36.87
+   ],
+   [
+    "Manila",
+    31,
+    1044,
+    33.68
+   ],
+   [
+    "Ho Chi Minh City",
+    46,
+    1457,
+    31.67
+   ],
+   [
+    "Jakarta",
+    75,
+    2337,
+    31.16
+   ],
+   [
+    "Kuala Lumpur",
+    85,
+    2232,
+    26.26
+   ]
+  ]
+ },
+ {
+  "id": "Q15",
+  "category": "骑手",
+  "difficulty": "medium",
+  "skill": "HAVING+排序",
+  "expect_columns": [
+   "rider_id",
+   "orders",
+   "cancel_rate"
+  ],
+  "ordered": true,
+  "golden_columns": [
+   "rider_id",
+   "orders",
+   "cancel_rate"
+  ],
+  "golden_rows": [
+   [
+    "R098",
+    164,
+    0.1463
+   ],
+   [
+    "R225",
+    124,
+    0.1452
+   ],
+   [
+    "R286",
+    180,
+    0.1333
+   ],
+   [
+    "R111",
+    176,
+    0.1307
+   ],
+   [
+    "R125",
+    152,
+    0.1184
+   ],
+   [
+    "R184",
+    149,
+    0.1141
+   ],
+   [
+    "R135",
+    132,
+    0.1136
+   ],
+   [
+    "R185",
+    134,
+    0.1119
+   ],
+   [
+    "R137",
+    190,
+    0.1105
+   ],
+   [
+    "R050",
+    109,
+    0.1101
+   ]
+  ]
+ },
+ {
+  "id": "Q16",
+  "category": "骑手",
+  "difficulty": "medium",
+  "skill": "多表联结",
+  "expect_columns": [
+   "pairs"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "pairs"
+  ],
+  "golden_rows": [
+   [
+    20
+   ]
+  ]
+ },
+ {
+  "id": "Q17",
+  "category": "骑手",
+  "difficulty": "hard",
+  "skill": "三表联结",
+  "expect_columns": [
+   "orders"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "orders"
+  ],
+  "golden_rows": [
+   [
+    100
+   ]
+  ]
+ },
+ {
+  "id": "Q18",
+  "category": "商家",
+  "difficulty": "medium",
+  "skill": "条件聚合",
+  "expect_columns": [
+   "merchant_id",
+   "orders",
+   "refund_rate"
+  ],
+  "ordered": true,
+  "golden_columns": [
+   "merchant_id",
+   "orders",
+   "refund_rate"
+  ],
+  "golden_rows": [
+   [
+    "M299",
+    62,
+    0.3871
+   ],
+   [
+    "M297",
+    65,
+    0.3846
+   ],
+   [
+    "M298",
+    65,
+    0.3846
+   ],
+   [
+    "M300",
+    66,
+    0.3636
+   ],
+   [
+    "M125",
+    225,
+    0.0844
+   ],
+   [
+    "M294",
+    246,
+    0.0813
+   ],
+   [
+    "M068",
+    194,
+    0.0773
+   ],
+   [
+    "M237",
+    183,
+    0.0765
+   ],
+   [
+    "M095",
+    158,
+    0.0759
+   ],
+   [
+    "M142",
+    228,
+    0.0746
+   ]
+  ]
+ },
+ {
+  "id": "Q19",
+  "category": "商家",
+  "difficulty": "easy",
+  "skill": "聚合+排序",
+  "expect_columns": [
+   "merchant_id",
+   "refund_amt"
+  ],
+  "ordered": true,
+  "golden_columns": [
+   "merchant_id",
+   "refund_amt"
+  ],
+  "golden_rows": [
+   [
+    "M298",
+    605.46
+   ],
+   [
+    "M300",
+    573.05
+   ],
+   [
+    "M299",
+    550.57
+   ],
+   [
+    "M297",
+    518.43
+   ],
+   [
+    "M125",
+    457.4
+   ]
+  ]
+ },
+ {
+  "id": "Q20",
+  "category": "商家",
+  "difficulty": "medium",
+  "skill": "联结+占比",
+  "expect_columns": [
+   "category",
+   "gmv",
+   "share"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "category",
+   "gmv",
+   "share"
+  ],
+  "golden_rows": [
+   [
+    "正餐",
+    394365.89,
+    0.2555
+   ],
+   [
+    "甜品",
+    314487.31,
+    0.2038
+   ],
+   [
+    "超市",
+    307958.93,
+    0.1996
+   ],
+   [
+    "饮品",
+    275467.62,
+    0.1785
+   ],
+   [
+    "快餐",
+    250931.33,
+    0.1626
+   ]
+  ]
+ },
+ {
+  "id": "Q21",
+  "category": "作弊特征",
+  "difficulty": "hard",
+  "skill": "分组+HAVING+子查询",
+  "expect_columns": [
+   "users",
+   "orders"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "users",
+   "orders"
+  ],
+  "golden_rows": [
+   [
+    159,
+    1643
+   ]
+  ]
+ },
+ {
+  "id": "Q22",
+  "category": "作弊特征",
+  "difficulty": "easy",
+  "skill": "分组+HAVING",
+  "expect_columns": [
+   "users"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "users"
+  ],
+  "golden_rows": [
+   [
+    182
+   ]
+  ]
+ },
+ {
+  "id": "Q23",
+  "category": "作弊特征",
+  "difficulty": "hard",
+  "skill": "CTE+UNION",
+  "expect_columns": [
+   "users"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "users"
+  ],
+  "golden_rows": [
+   [
+    339
+   ]
+  ]
+ },
+ {
+  "id": "Q24",
+  "category": "策略评估",
+  "difficulty": "hard",
+  "skill": "CTE+LEFT JOIN+CASE",
+  "expect_columns": [
+   "period",
+   "orders",
+   "users"
+  ],
+  "ordered": false,
+  "golden_columns": [
+   "period",
+   "orders",
+   "users"
+  ],
+  "golden_rows": [
+   [
+    "处置前",
+    300,
+    30
+   ],
+   [
+    "处置后",
+    0,
+    0
+   ]
+  ]
+ }
+]

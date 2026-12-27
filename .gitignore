@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+/dist/
+node_modules/
+.env*
+*.sqlf*.json
+*.db
+*.sqlite
+*.zip
+*.aux
+*.log

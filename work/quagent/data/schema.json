@@ -1,0 +1,240 @@
+{
+ "scenario": {
+  "title": "海外外卖平台反作弊取数场景",
+  "business": "覆盖新加坡、曼谷、吉隆坡、雅加达、胡志明市、马尼拉六个城市的外卖订单、用户行为、设备、骑手、商家与优惠券数据。用于练习异常交易识别、作弊特征分析、策略前后对比与监控指标取数。",
+  "data_range": [
+   "2026-10-05 00:00:00",
+   "2026-11-01 23:59:59"
+  ],
+  "reference_date": "2026-11-01",
+  "timezone": "UTC",
+  "currency": "美元等值",
+  "disclaimer": "场景数据由脚本生成，属于合成业务数据。"
+ },
+ "tables": {
+  "users": {
+   "grain": "一行一个注册账号",
+   "columns": {
+    "user_id": {
+     "type": "TEXT",
+     "desc": "账号 ID，U 开头"
+    },
+    "city": {
+     "type": "TEXT",
+     "desc": "注册城市，也是默认下单城市"
+    },
+    "country": {
+     "type": "TEXT",
+     "desc": "国家代码：SG/TH/MY/ID/VN/PH"
+    },
+    "signup_ts": {
+     "type": "TEXT",
+     "desc": "注册时间，UTC，格式 YYYY-MM-DD HH:MM:SS"
+    },
+    "user_level": {
+     "type": "TEXT",
+     "desc": "账号等级：new/normal/vip"
+    }
+   }
+  },
+  "devices": {
+   "grain": "一行表示一个设备与账号的关联记录。同一设备可以关联多个账号。",
+   "columns": {
+    "device_id": {
+     "type": "TEXT",
+     "desc": "设备 ID，D 开头"
+    },
+    "user_id": {
+     "type": "TEXT",
+     "desc": "使用该设备的账号"
+    },
+    "os": {
+     "type": "TEXT",
+     "desc": "操作系统：iOS/Android"
+    },
+    "first_seen_ts": {
+     "type": "TEXT",
+     "desc": "该账号首次在此设备出现的时间"
+    },
+    "last_seen_ts": {
+     "type": "TEXT",
+     "desc": "该账号最后一次在此设备活跃的时间"
+    },
+    "ip_city": {
+     "type": "TEXT",
+     "desc": "设备最近 IP 归属城市"
+    }
+   }
+  },
+  "riders": {
+   "grain": "一行一个骑手",
+   "columns": {
+    "rider_id": {
+     "type": "TEXT",
+     "desc": "骑手 ID，R 开头"
+    },
+    "city": {
+     "type": "TEXT",
+     "desc": "骑手所属城市"
+    },
+    "signup_ts": {
+     "type": "TEXT",
+     "desc": "骑手注册时间"
+    },
+    "status": {
+     "type": "TEXT",
+     "desc": "在职状态：active/inactive"
+    },
+    "device_id": {
+     "type": "TEXT",
+     "desc": "骑手本人常用设备 ID，可能为空"
+    }
+   }
+  },
+  "merchants": {
+   "grain": "一行一个商家",
+   "columns": {
+    "merchant_id": {
+     "type": "TEXT",
+     "desc": "商家 ID，M 开头"
+    },
+    "city": {
+     "type": "TEXT",
+     "desc": "商家所在城市"
+    },
+    "category": {
+     "type": "TEXT",
+     "desc": "品类：快餐/饮品/甜品/正餐/超市"
+    },
+    "signup_ts": {
+     "type": "TEXT",
+     "desc": "入驻时间"
+    }
+   }
+  },
+  "orders": {
+   "grain": "一行一个订单",
+   "columns": {
+    "order_id": {
+     "type": "TEXT",
+     "desc": "订单 ID，O 开头"
+    },
+    "user_id": {
+     "type": "TEXT",
+     "desc": "下单账号"
+    },
+    "rider_id": {
+     "type": "TEXT",
+     "desc": "负责配送的骑手。未接单时为空。"
+    },
+    "merchant_id": {
+     "type": "TEXT",
+     "desc": "商家"
+    },
+    "city": {
+     "type": "TEXT",
+     "desc": "下单城市"
+    },
+    "order_ts": {
+     "type": "TEXT",
+     "desc": "下单时间，UTC"
+    },
+    "delivered_ts": {
+     "type": "TEXT",
+     "desc": "订单送达时间。delivered 状态下记录该字段。"
+    },
+    "status": {
+     "type": "TEXT",
+     "desc": "订单状态：delivered/cancelled/refunded/undelivered"
+    },
+    "gmv": {
+     "type": "REAL",
+     "desc": "商品原价金额"
+    },
+    "discount_amt": {
+     "type": "REAL",
+     "desc": "优惠金额"
+    },
+    "pay_amt": {
+     "type": "REAL",
+     "desc": "实付金额 = gmv - discount_amt"
+    },
+    "refund_amt": {
+     "type": "REAL",
+     "desc": "订单退款金额。refunded 状态下记录该字段。"
+    },
+    "is_new_user": {
+     "type": "INTEGER",
+     "desc": "下单时注册是否未满 7 天：1/0"
+    },
+    "order_ip": {
+     "type": "TEXT",
+     "desc": "下单 IP"
+    }
+   }
+  },
+  "coupons": {
+   "grain": "一行一张发出的优惠券",
+   "columns": {
+    "coupon_id": {
+     "type": "TEXT",
+     "desc": "券 ID，C 开头"
+    },
+    "user_id": {
+     "type": "TEXT",
+     "desc": "领券账号"
+    },
+    "issued_ts": {
+     "type": "TEXT",
+     "desc": "发券时间"
+    },
+    "used_ts": {
+     "type": "TEXT",
+     "desc": "优惠券核销时间。未核销时为 NULL。"
+    },
+    "order_id": {
+     "type": "TEXT",
+     "desc": "优惠券对应的核销订单。未核销时为 NULL。"
+    },
+    "discount_amt": {
+     "type": "REAL",
+     "desc": "券面优惠金额"
+    },
+    "campaign": {
+     "type": "TEXT",
+     "desc": "活动：new_user/festival/retention"
+    }
+   }
+  }
+ },
+ "join_keys": [
+  "orders.user_id = users.user_id",
+  "orders.rider_id = riders.rider_id",
+  "orders.merchant_id = merchants.merchant_id",
+  "devices.user_id = users.user_id",
+  "riders.device_id = devices.device_id",
+  "coupons.order_id = orders.order_id",
+  "coupons.user_id = users.user_id"
+ ],
+ "pitfalls": [
+  "金额统一为美元等值，不要按本币理解或换算。",
+  "时间戳使用 UTC 文本，可按字符串排序和筛选。跨天统计时，用 substr(order_ts,1,10) 提取日期。",
+  "一台设备可以关联多个账号。统计账号规模时按 user_id 去重。",
+  "净 GMV 使用 SUM(pay_amt - refund_amt) 计算。商品原价 GMV 使用 SUM(gmv) 计算。",
+  "活跃用户按去重后的 user_id 统计，并按题目指定的订单状态筛选。",
+  "refunded 订单的 refund_amt 等于 pay_amt。cancelled 订单没有退款金额。",
+  "未核销优惠券的 coupons.used_ts 为 NULL，使用 IS NULL 筛选。",
+  "场景数据均由脚本生成。"
+ ],
+ "demo": {
+  "note": "演示数据库包含六张业务表，24 道练习题均基于这些表设计。",
+  "row_counts": {
+   "coupons": 20150,
+   "devices": 5781,
+   "merchants": 300,
+   "orders": 60430,
+   "riders": 400,
+   "users": 5000
+  }
+ }
+}

@@ -1,0 +1,65 @@
+const {chromium}=require("playwright-core"), assert=require("node:assert/strict");
+(async()=>{
+ const browser=await chromium.launch({channel:"chrome"});
+ try{
+  const p=await browser.newPage();
+  p.setDefaultTimeout(5000);
+  const errors=[], calls=[];
+  p.on("pageerror",e=>errors.push(e.message));
+  const url=process.argv[2]==="pages"?"https://realrocky-z.github.io/brief2bi/work/quagent/":"http://127.0.0.1:"+Number(process.argv[2])+"/work/quagent/";
+  await p.route("**/*",r=>{
+    if(r.request().url().startsWith(new URL(url).origin+"/"))return r.continue();
+    if(r.request().url()!=="https://mock.invalid/v1/chat/completions")return r.abort();
+    calls.push(r.request().postDataJSON().messages[0].content);
+    return r.fulfill({json:{choices:[{message:{content:"模拟解答"}}]}});
+  });
+  const click=id=>p.click("#"+id), step=s=>p.click("[data-step-marker="+s+"]");
+  const create=async()=>{
+    await click("start-new");await p.fill("#workspace-name","复盘");
+    await click("workspace-create");await click("choose-source");
+  };
+  if(process.argv[2]==="pages")p.setDefaultTimeout(30000);
+  await p.goto(url);
+  assert.match(await p.title(),/Brief2BI v2\.2\.0/);
+  assert.equal(new URL(await p.getAttribute("#download-workbench","href"),url).pathname,
+    process.argv[2]==="pages"?"/brief2bi/brief2bi.zip":"/brief2bi.zip");
+  await create();await click("own-data");await p.check("#privacy-ack");await click("privacy-continue");
+  await p.setInputFiles("#data-file",{name:"qa.csv",mimeType:"text/csv",buffer:Buffer.from("id,amount\n1,42\n")});
+  await p.waitForSelector("#view-context");
+  await step("analysis");await p.waitForSelector("#view-analysis");
+  await p.reload();await create();await click("show-import-history");
+  await p.click(".forge-import-history-entry");
+  await p.waitForSelector("#view-context");await step("analysis");
+  await p.fill("#sql","SELECT SUM(amount) FROM qa");await click("run");
+  await p.waitForFunction(()=>last?.rows[0][0]===42);
+  assert.equal(await p.locator(".forge-sql-review-row").count(),2);
+  await p.reload();await create();await click("bike");await p.waitForSelector("#view-context");
+  assert.deepEqual(await p.evaluate(()=>workspaces.map(w=>w.name)),["复盘.2","复盘.1","复盘"]);
+  await step("analysis");await click("run");
+  await p.waitForFunction(()=>last?.rows.length===62&&!busy);
+  await step("board");await p.waitForSelector("#db-left canvas");
+  if(process.env.BRIEF2BI_SCREENSHOT==="1"){
+    await p.setViewportSize({width:1360,height:820});
+    await p.locator("#db-kpi").evaluate(el=>window.scrollBy({top:el.getBoundingClientRect().top-74,behavior:"instant"}));
+    await p.waitForTimeout(900);
+    await p.screenshot({path:"docs/board.png"});
+  }
+  await click("db-go-topic");await p.selectOption("#topic-method","contribution");
+  await p.selectOption("#topic-from","2012-10-28");await p.selectOption("#topic-to","2012-10-29");
+  await click("topic-run");
+  const result=await p.innerText("#db-topic-result");
+  console.log(result);assert.match(result.replaceAll(",",""),/3441/);
+  await p.selectOption("#db-v",{label:"2012-10-29"});
+  assert.match(await p.innerText("#db-kpi"),/22/);
+  await click("db-undo");assert.match(await p.innerText("#db-range"),/62 \/ 62/);
+  await click("ask-any");await click("ask-settings");await p.selectOption("#set-provider","custom");
+  await p.fill("#set-base","https://mock.invalid/v1");await p.fill("#set-key","mock");await p.fill("#set-model","mock");
+  await click("set-save");await p.fill("#ask-text","如何拆分？");await click("ask-send");
+  await p.waitForFunction(()=>document.querySelector("#ask-answer").textContent==="模拟解答");
+  assert.ok(!calls.at(-1).includes("bike_day"));
+  await p.check("#ask-include");await click("ask-send");
+  await p.waitForFunction(()=>document.querySelector("#ask-answer").textContent==="模拟解答");
+  assert.ok(calls.at(-1).includes("bike_day"));
+  assert.deepEqual(errors,[]);console.log("Brief2BI browser checks passed");
+ }finally{await browser.close()}
+})();

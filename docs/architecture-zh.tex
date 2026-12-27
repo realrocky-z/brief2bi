@@ -1,0 +1,59 @@
+\documentclass[border=5mm]{standalone}
+\usepackage[UTF8,fontset=windows]{ctex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\setsansfont{Arial}
+\setCJKsansfont{Microsoft YaHei}
+\definecolor{ink}{HTML}{193447}
+\definecolor{accent}{HTML}{006656}
+\definecolor{paper}{HTML}{F3F8FA}
+\definecolor{warm}{HTML}{884713}
+\newcommand{\T}[2]{\ifdefined\englishversion #2\else #1\fi}
+\begin{document}
+\sffamily
+\begin{tikzpicture}[font=\large,text=ink,node distance=23mm and 39mm,
+ unit/.style={draw=ink,fill=white,line width=.75pt,align=center,minimum width=45mm,minimum height=13mm,inner sep=2mm},
+ engine/.style={unit,draw=accent,fill=accent!7},
+ api/.style={unit,draw=warm,dashed,fill=warm!6},
+ wire/.style={draw=ink,line width=.84pt,-{Stealth[length=2.6mm]}},
+ edge/.style={wire,draw=warm,densely dashed},
+ labeltext/.style={font=\normalsize,align=center,inner sep=1mm},
+ zone/.style={draw=ink!50,line width=.65pt,fill=paper,inner xsep=6mm,inner ysep=7mm},
+ heading/.style={font=\bfseries\large,anchor=south west,inner sep=0pt}]
+\node[unit] (brief) {\T{业务口径与表结构}{Brief \& schema}};
+\node[unit,right=of brief] (adapter) {\T{模型调用适配器}{Model adapter}};
+\node[engine,right=of adapter] (check) {\T{视图规格校验}{View validator}};
+\node[api,above=of adapter] (provider) {\T{外部模型服务}{Model provider}};
+\node[unit,below=of brief] (review) {\T{SQL 编辑与复核}{SQL review}};
+\node[engine,below=of adapter] (db) {sql.js / Web Worker};
+\node[engine,below=of check] (chart) {Apache ECharts};
+\node[unit,below=29mm of review] (state) {\T{工作区存储}{Workspace store}};
+\node[unit,right=of state] (export) {\T{完整项目导出}{Project export}};
+\node[unit,right=of export] (report) {\T{报告与证据核对}{Report validation}};
+\node[engine,below=25mm of export] (mcp) {MCP / SQLite};
+\node[unit,right=of mcp] (client) {\T{外部 Agent 客户端}{Agent client}};
+\begin{scope}[on background layer]
+\node[zone,fit=(brief)(report)] (browser) {};
+\node[zone,fit=(mcp)(client)] (host) {};
+\end{scope}
+\node[heading] at ([yshift=1.5mm]browser.north west) {\T{浏览器}{Browser}};
+\node[anchor=east,font=\bfseries\large] at ([xshift=-3mm]host.west) {\T{本地进程}{Local processes}};
+\draw[wire] (brief.east) -- node[labeltext,above]{\T{分析上下文}{Context}} (adapter.west);
+\draw[edge] ([xshift=-9mm]adapter.north) -- node[labeltext,left]{\T{选定上下文}{Selected inputs}} ([xshift=-9mm]provider.south);
+\draw[edge] ([xshift=9mm]provider.south) -- node[labeltext,right]{\T{结构化提案}{Proposal}} ([xshift=9mm]adapter.north);
+\draw[wire] (adapter.east) -- node[labeltext,above]{\T{视图 JSON}{View JSON}} (check.west);
+\draw[wire] ([xshift=16mm]check.south) -- node[labeltext,left]{\T{确认的配置}{Approved spec}} ([xshift=16mm]chart.north);
+\draw[wire] ([xshift=-16mm]brief.south) -- node[labeltext,right]{\T{指标与粒度}{Metrics \& grain}} ([xshift=-16mm]review.north);
+\draw[wire] (review.east) -- node[labeltext,above]{\T{只读查询}{Read query}} (db.west);
+\draw[wire] (db.east) -- node[labeltext,above]{\T{结果批次}{Result set}} (chart.west);
+\draw[wire,rounded corners=1.5mm,draw=accent] ([xshift=-16mm]chart.north) -- ++(0,11mm) -| ([xshift=16mm]review.north);
+\node[labeltext,fill=paper,text=accent] at ([yshift=11mm]db.north) {\T{下钻条件生成的 SQL}{SQL from drill filters}};
+\draw[wire] ([xshift=-11mm]review.south) -- node[labeltext,right]{\T{查询与评分}{SQL \& ratings}} ([xshift=-11mm]state.north);
+\draw[wire] (db.south) -- node[labeltext,right]{\T{SQLite 数据库}{SQLite database}} (export.north);
+\draw[wire] (state.east) -- node[labeltext,above]{\T{项目状态}{Project state}} (export.west);
+\draw[wire] ([xshift=10mm]chart.south) -- node[labeltext,left]{\T{筛选范围与结果行}{Scope \& rows}} ([xshift=10mm]report.north);
+\draw[wire] (export.south) -- node[labeltext,right]{\T{JSON 快照}{JSON snapshot}} (mcp.north);
+\draw[wire] ([yshift=2.6mm]client.west) -- node[labeltext,above]{\T{工具调用}{Tool call}} ([yshift=2.6mm]mcp.east);
+\draw[wire] ([yshift=-2.6mm]mcp.east) -- node[labeltext,below]{\T{只读结果}{Query results}} ([yshift=-2.6mm]client.west);
+\end{tikzpicture}
+\end{document}
