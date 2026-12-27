@@ -303,7 +303,19 @@ SELECT day, channel, orders, revenue FROM sales ORDER BY day;`;
     el("report").setAttribute("aria-pressed",String(report));
     if(!report){left?.resize();right?.resize();}
   }
-  window.openBoard=enter.onclick=()=>{
+  window.openBoard=enter.onclick=async ()=>{
+    if (!window.echarts && window.chartReady) {
+      const original = last, stage = currentStage;
+      const note = $("step-note");
+      note.textContent = "正在加载图表… / Loading charts…";
+      const ready = await window.chartReady;
+      if (stage !== currentStage || original !== last) {
+        if (note.textContent.startsWith("正在加载图表")) note.textContent = "";
+        return;
+      }
+      note.textContent = ready ? "" : "图表加载失败，请刷新页面或完整解压部署包。";
+      if (!ready) return;
+    }
     if(!last?.rows.length || last.executedSql!==$("sql").value || busy){
       goTo("analysis");setStatus("请运行当前 SQL，得到非空结果后再进入看板。");return;
     }
