@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "2.2.0"
+VERSION = "2.2.1"
 NAME = "brief2bi"
 FILES = (ROOT / "release-files.txt").read_text(encoding="utf-8").splitlines()
 

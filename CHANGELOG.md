@@ -1,5 +1,11 @@
 # Changes / 变更
 
+## 2.2.1 — First interaction / 首屏交互
+
+Load ECharts independently of workspace setup. Enable entry buttons only once their handlers are ready. When opening a chart during startup, wait for the library and recheck the query before drawing.
+
+图表库加载不再阻塞工作区初始化。首页控件在事件绑定后启用。看板等待图表库期间若切换查询或离开当前步骤，不再打开旧结果。
+
 ## 2.2.0 — Brief2BI
 
 Agent-Assisted Business Analytics Workbench · 原 SQL Forge。

@@ -7,7 +7,10 @@ const {chromium}=require("playwright-core"), assert=require("node:assert/strict"
   const errors=[], calls=[];
   p.on("pageerror",e=>errors.push(e.message));
   const url=process.argv[2]==="pages"?"https://realrocky-z.github.io/brief2bi/work/quagent/":"http://127.0.0.1:"+Number(process.argv[2])+"/work/quagent/";
-  await p.route("**/*",r=>{
+  let releaseCharts;
+  const blocked = new Promise(resolve=>{releaseCharts=resolve});
+  await p.route("**/*",async r=>{
+    if(process.argv[2]!=="pages" && r.request().url().endsWith("/echarts.min.js"))await blocked;
     if(r.request().url().startsWith(new URL(url).origin+"/"))return r.continue();
     if(r.request().url()!=="https://mock.invalid/v1/chat/completions")return r.abort();
     calls.push(r.request().postDataJSON().messages[0].content);
@@ -18,16 +21,20 @@ const {chromium}=require("playwright-core"), assert=require("node:assert/strict"
     await click("start-new");await p.fill("#workspace-name","复盘");
     await click("workspace-create");await click("choose-source");
   };
-  if(process.argv[2]==="pages")p.setDefaultTimeout(30000);
-  await p.goto(url);
-  assert.match(await p.title(),/Brief2BI v2\.2\.0/);
+  if(process.argv[2]==="pages")p.setDefaultTimeout(120000);
+  await p.goto(url,{waitUntil:"commit"});
+  await p.waitForSelector("#start-new:enabled");
+  assert.match(await p.title(),/Brief2BI v2\.2\.1/);
   assert.equal(new URL(await p.getAttribute("#download-workbench","href"),url).pathname,
     process.argv[2]==="pages"?"/brief2bi/brief2bi.zip":"/brief2bi.zip");
-  await create();await click("own-data");await p.check("#privacy-ack");await click("privacy-continue");
+  await create();
+  if(process.argv[2]!=="pages")assert.equal(await p.evaluate(()=>!!window.echarts),false);
+  releaseCharts();
+  await click("own-data");await p.check("#privacy-ack");await click("privacy-continue");
   await p.setInputFiles("#data-file",{name:"qa.csv",mimeType:"text/csv",buffer:Buffer.from("id,amount\n1,42\n")});
   await p.waitForSelector("#view-context");
   await step("analysis");await p.waitForSelector("#view-analysis");
-  await p.reload();await create();await click("show-import-history");
+  await p.reload({waitUntil:"domcontentloaded"});await create();await click("show-import-history");
   await p.click(".forge-import-history-entry");
   await p.waitForSelector("#view-context");await step("analysis");
   await p.fill("#sql","SELECT SUM(amount) FROM qa");await click("run");

@@ -47,3 +47,9 @@
     }
   };
 })();
+for (const entry of document.querySelectorAll("button[data-boot]")) {
+  if (typeof entry.onclick === "function") {
+    if (entry.id === "start-new") entry.textContent = "新建工作区";
+    entry.disabled = false;
+  }
+}
