@@ -2,17 +2,17 @@
 
 **Agent-Assisted Business Analytics Workbench**
 
-[在线试用](https://realrocky-z.github.io/brief2bi/) · [下载部署包](https://github.com/realrocky-z/brief2bi/releases/download/v2.2.1/brief2bi-2.2.1.zip) · [版本与校验](https://github.com/realrocky-z/brief2bi/releases/tag/v2.2.1)
+[在线试用](https://realrocky-z.github.io/brief2bi/) · [下载部署包](https://github.com/realrocky-z/brief2bi/releases/download/v2.2.2/brief2bi-2.2.2.zip) · [版本与校验](https://github.com/realrocky-z/brief2bi/releases/tag/v2.2.2)
 
 [English](README.md) · [使用说明](docs/GUIDE.md) · [接入 Agent](docs/AGENTS.md) · [技术架构](docs/ARCHITECTURE.md) · [版本记录](CHANGELOG.md)
 
-**v2.2.1，原 SQL Forge。** 从业务问题出发，在本地检查查询口径、交互下钻，再把可复核的发现写进报告。模型可以提方案，计算和图表使用实际查询结果。
+**v2.2.2，原 SQL Forge。** 从业务问题出发，在本地检查查询口径、交互下钻，再把可复核的发现写进报告。模型可以提方案，计算和图表使用实际查询结果。
 
 ![2012 年 10 月共享单车日租赁量与用户构成](docs/board.png)
 
 ## 不用 API，先跑一个案例
 
-完整解压 v2.2.1 部署包。在含 serve.py 的目录打开终端，使用 Python 3.11 或更高版本运行：
+完整解压 v2.2.2 部署包。在含 serve.py 的目录打开终端，使用 Python 3.11 或更高版本运行：
 
 ```sh
 python serve.py

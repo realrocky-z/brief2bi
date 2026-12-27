@@ -1,5 +1,11 @@
 # Changes / 变更
 
+## 2.2.2 — Engine readiness / 引擎就绪
+
+Separate first-load WebAssembly initialization from the 15-second import budget. The interactive query limit stays at 5 seconds. Run the slow-network regression with BRIEF2BI_SLOW_WASM=1.
+
+首次加载 SQLite 引擎时显示等待状态，收到就绪信号后再开始计算导入时限。交互查询仍限时 5 秒。可设置 BRIEF2BI_SLOW_WASM=1 复现慢网测试。
+
 ## 2.2.1 — First interaction / 首屏交互
 
 Load ECharts independently of workspace setup. Enable entry buttons only once their handlers are ready. When opening a chart during startup, wait for the library and recheck the query before drawing.

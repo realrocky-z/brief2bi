@@ -2,11 +2,11 @@
 
 **Agent-Assisted Business Analytics Workbench**
 
-[Live demo](https://realrocky-z.github.io/brief2bi/) · [Portable ZIP](https://github.com/realrocky-z/brief2bi/releases/download/v2.2.1/brief2bi-2.2.1.zip) · [Release notes](https://github.com/realrocky-z/brief2bi/releases/tag/v2.2.1)
+[Live demo](https://realrocky-z.github.io/brief2bi/) · [Portable ZIP](https://github.com/realrocky-z/brief2bi/releases/download/v2.2.2/brief2bi-2.2.2.zip) · [Release notes](https://github.com/realrocky-z/brief2bi/releases/tag/v2.2.2)
 
 [简体中文](README.zh-CN.md) · [Walkthrough](docs/GUIDE.md) · [Connect an agent](docs/AGENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Changes](CHANGELOG.md)
 
-**v2.2.1 · A local-first business analytics workbench for analysts and their agents.** Previously SQL Forge.
+**v2.2.2 · A local-first business analytics workbench for analysts and their agents.** Previously SQL Forge.
 
 Which riders accounted for a sudden fall in rentals? Inspect the SQL, click the dip to see its underlying rows, then split the change by rider type. The arithmetic stays local. You can ask a model to propose a view or explain results and check its claims against the same data.
 
@@ -14,7 +14,7 @@ Which riders accounted for a sudden fall in rentals? Inspect the SQL, click the 
 
 ## Try it without a key
 
-Extract the v2.2.1 ZIP or open the repository root. With Python 3.11+ and a modern browser, run in the directory containing serve.py:
+Extract the v2.2.2 ZIP or open the repository root. With Python 3.11+ and a modern browser, run in the directory containing serve.py:
 
 ```sh
 python serve.py

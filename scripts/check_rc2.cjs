@@ -9,7 +9,11 @@ const {chromium}=require("playwright-core"), assert=require("node:assert/strict"
   const url=process.argv[2]==="pages"?"https://realrocky-z.github.io/brief2bi/work/quagent/":"http://127.0.0.1:"+Number(process.argv[2])+"/work/quagent/";
   let releaseCharts;
   const blocked = new Promise(resolve=>{releaseCharts=resolve});
+  const slow = process.env.BRIEF2BI_SLOW_WASM==="1";
+  let resume;
+  const delayed = new Promise(resolve=>{resume=resolve});
   await p.route("**/*",async r=>{
+    if(slow && r.request().url().endsWith("sql-wasm.wasm"))await delayed;
     if(process.argv[2]!=="pages" && r.request().url().endsWith("/echarts.min.js"))await blocked;
     if(r.request().url().startsWith(new URL(url).origin+"/"))return r.continue();
     if(r.request().url()!=="https://mock.invalid/v1/chat/completions")return r.abort();
@@ -24,7 +28,7 @@ const {chromium}=require("playwright-core"), assert=require("node:assert/strict"
   if(process.argv[2]==="pages")p.setDefaultTimeout(120000);
   await p.goto(url,{waitUntil:"commit"});
   await p.waitForSelector("#start-new:enabled");
-  assert.match(await p.title(),/Brief2BI v2\.2\.1/);
+  assert.match(await p.title(),/Brief2BI v2\.2\.2/);
   assert.equal(new URL(await p.getAttribute("#download-workbench","href"),url).pathname,
     process.argv[2]==="pages"?"/brief2bi/brief2bi.zip":"/brief2bi.zip");
   await create();
@@ -32,6 +36,12 @@ const {chromium}=require("playwright-core"), assert=require("node:assert/strict"
   releaseCharts();
   await click("own-data");await p.check("#privacy-ack");await click("privacy-continue");
   await p.setInputFiles("#data-file",{name:"qa.csv",mimeType:"text/csv",buffer:Buffer.from("id,amount\n1,42\n")});
+  if(slow){
+    await p.waitForFunction(()=>document.getElementById("setup-status").textContent.includes("Loading SQLite"));
+    await p.waitForTimeout(15500);
+    assert.match(await p.innerText("#setup-status"),/Loading SQLite/);
+    resume();
+  }
   await p.waitForSelector("#view-context");
   await step("analysis");await p.waitForSelector("#view-analysis");
   await p.reload({waitUntil:"domcontentloaded"});await create();await click("show-import-history");
