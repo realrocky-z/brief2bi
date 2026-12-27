@@ -52,7 +52,8 @@ self.onmessage = async ({ data: m }) => {
   try {
     const SQL = await ready;
     let out;
-    if (m.cmd === "open") {
+    if (m.cmd === "ready") out = true;
+    else if (m.cmd === "open") {
       const next = m.buffer
         ? new SQL.Database(new Uint8Array(m.buffer))
         : new SQL.Database();

@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const SQL_WORKER_URL = "js/forge-worker.js?v=20261214-workspace-v3";
+const SQL_WORKER_URL = "js/forge-worker.js?v=222";
 
 function explainSqlModules(sql) {
   // Keep offsets in the original SQL; only inspect unquoted, top-level tokens.
@@ -366,9 +366,9 @@ function rpc(cmd, args = {}) {
       return;
     }
     const id = ++seq;
-    const timeout = cmd === "open" || cmd === "addTables" ? 15000 : cmd === "export" ? 30000 : 5000;
+    const timeout = cmd === "ready" ? 120000 : cmd === "open" || cmd === "addTables" ? 15000 : cmd === "export" ? 30000 : 5000;
     const timer = setTimeout(
-      () => reset("操作超时，已中止。请重新加载数据或恢复项目。"),
+      () => reset(cmd === "ready" ? "引擎加载超时，请刷新或使用离线包。" : "操作超时，已中止。请重新加载数据或恢复项目。"),
       timeout,
     );
     pending.set(id, { resolve, reject, timer });
@@ -704,6 +704,12 @@ $("export-all-results").onclick = () =>
 $("run-all-queries").onclick = () => runAllQueries();
 async function open(args, meta) {
   meta = meta || {};
+  const sourceWorker = worker;
+  const sourceWorkspace = activeWorkspace;
+  setStatus("正在准备本地 SQLite 引擎… / Loading SQLite…");
+  await rpc("ready");
+  if (worker !== sourceWorker || activeWorkspace !== sourceWorkspace) throw Error("工作区已切换，请重新导入。");
+  setStatus("正在导入… / Importing…");
   const next = await rpc("open", args);
   if (!restoringWorkspace && activeWorkspace && (activeWorkspace.dataset || workspaceHasHistory(activeWorkspace) || activeWorkspace.project?.queries?.length) && meta.importKind !== "工作区恢复") {
     const previous = activeWorkspace;
