@@ -145,7 +145,7 @@
   };
   el("expand").onclick=()=>{
     $("delivery-scope").value=filters.length?"filtered":"all";
-    window.invalidateDelivery();tab(true);
+    window.invalidateDelivery();el("report").click();
   };
   const nav=document.querySelector(".forge-stepper");
   const enter=document.createElement("button");
@@ -281,8 +281,15 @@ SELECT day, channel, orders, revenue FROM sales ORDER BY day;`;
     const date=num("date"), threshold=Math.max(0,num("limit"));
     const deltas=dates.length?B.changes(rows,date,m,a,threshold):[];
     el("changes").replaceChildren();
-    el("delta").textContent=!dates.length?"需要 YYYY-MM-DD 日期列。请回 SQL 工作台补充日期字段。":!deltas.length?"至少需要两个有数据的日期。":metric+" · 相邻观测日比较，变化率 = 差额 / |基期|。零基期或缺失显示 —。点击行下钻到当日。";
-    if(deltas.length)table("changes",["基期","当期","当期值","差额","变化率","标记"],deltas.map(r=>[r.from,r.to,fmt(r.value),fmt(r.diff),r.pct==null?"—":fmt(r.pct)+"%",r.flag?"● 异动":"—"]),i=>filter(date,deltas[i].to));
+    const flagged=deltas.filter(r=>r.flag);
+    const example=flagged[0] || deltas.find(r=>r.pct!=null);
+    const amount=a==="count"?"记录数":cols[m]+(a==="avg"?" 的平均值":" 的合计值");
+    el("delta").textContent=!dates.length?"查询结果中没有日期。请在 SQL 中加入日期列（YYYY-MM-DD）。":
+      !deltas.length?"至少需要两天的数据才能比较。请调整筛选范围。":
+      "将"+amount+"与上一个有数据的日期比较。涨跌幅达到 "+threshold+"% 的有 "+flagged.length+" 天。"+
+      (example?example.to+" 比 "+example.from+(example.diff===0?" 持平。":" "+(example.diff>0?"增加":"减少")+" "+fmt(Math.abs(example.diff))+"（"+fmt(Math.abs(example.pct))+"%）。"):"")+
+      (deltas.some(r=>r.pct==null)?" 上次值为 0 或数据缺失时，不计算涨跌幅。":"");
+    if(deltas.length)table("changes",["上次日期","本次日期","上次值","本次值","增减量","涨跌幅","标记"],deltas.map(r=>[r.from,r.to,fmt(r.previous),fmt(r.value),fmt(r.diff),r.pct==null?"—":fmt(r.pct)+"%",r.flag?"异动":"—"]),i=>filter(date,deltas[i].to));
     table("table",["结果行",...cols],rows.map(r=>[data.rows.indexOf(r)+1,...r]),i=>filter(d,rows[i][d]));
     el("origin").textContent=data.executedSql;
     el("query").textContent=B.filteredSql(data.executedSql,cols,filters);
@@ -347,9 +354,8 @@ SELECT day, channel, orders, revenue FROM sales ORDER BY day;`;
     nav.lastElementChild.scrollIntoView({block:"nearest",inline:"nearest"});
     el("title").textContent=$("title").value||"分析与交付";
     const demo=data.executedSql.startsWith("WITH sales(day, channel, orders, revenue) AS");
-    el("question").textContent=demo?"合成数据 · 点击渠道查看销售额变化，点击日期核对当日明细。":readBusiness()["业务问题"]+" · "+readBusiness()["指标口径"];
     if(demo)el("title").textContent="渠道销售异动";
-    el("report").disabled=demo;
+    el("report").disabled=el("finish").disabled=demo;
     if(!left){
       left=echarts.init(el("left"));right=echarts.init(el("right"));
       const observer=new ResizeObserver(()=>{if(currentStage==="board"&&!el("main").hidden){left.resize();right.resize();}});
@@ -371,12 +377,16 @@ SELECT day, channel, orders, revenue FROM sales ORDER BY day;`;
   $("set-save").addEventListener("click",()=>window.refreshBoardAgentStatus());
   $("set-clear").addEventListener("click",()=>window.refreshBoardAgentStatus());
   window.refreshBoardAgentStatus();
-  el("report").onclick=()=>tab(true);
+  el("report").onclick=el("finish").onclick=()=>{
+    tab(true);
+    window.prepareReport();
+    el("draft").scrollIntoView({block:"start"});
+  };
   el("tab").onclick=()=>tab(false);
   el("source").onclick=()=>{tab(false);el("evidence").scrollIntoView();};
   for(const k of ids)el(k).onchange=()=>{
+    window.invalidateDelivery?.();
     if(autoActive){
-      window.invalidateDelivery?.();
       if(["d","m","a","kind"].includes(k)){source="手动调整";reason="已采用当前控件配置。";}
     }
     if(k==="f")options();

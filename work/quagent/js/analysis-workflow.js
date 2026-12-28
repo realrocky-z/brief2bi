@@ -168,6 +168,14 @@
     report.findings.forEach((item) => {
       lines.push("### " + item.id + " · " + item.claim, "", "证据：" + item.evidence.map((ref) => "`data/query-result.csv` 证据行 " + ref.row + (ref.source_row ? "（原结果行 " + ref.source_row + "）" : "") + "「" + ref.field + "」=" + JSON.stringify(ref.value)).join("；"), "", "复核提示：" + item.caveat, "");
     });
+    if(report.classification) lines.push("## 分类评估 · "+report.classification.target,report.classification.summary,"混淆矩阵与输入特征见 report-draft.json。");
+    for (const t of report.topics || []) {
+      const clean=v=>String(v??"—").replace(/[|\r\n]/g," ").replace(/</g,"&lt;");
+      lines.push("## 专题分析："+t.title,"",t.conclusion,"",t.settings,"",
+        "| "+t.headers.map(clean).join(" | ")+" |","|"+t.headers.map(()=>"---").join("|")+"|");
+      for(const row of t.records)lines.push("| "+row.map(clean).join(" | ")+" |");
+      lines.push("");
+    }
     lines.push("## BI 设计建议", "", "详见 `bi/dashboard-spec.json`。此包提供可导入数据与图表规格，目前未连接或自动创建任何外部 BI 仪表板。", "", "## 建议", "");
     report.recommendations.forEach((item) => lines.push("- " + item.text + "（依据 " + item.based_on.join(", ") + "；核验：" + item.verify + "）"));
     lines.push("", "## 限制", "", ...report.limitations.map((value) => "- " + value), "", "## 后续核验", "", ...report.next_steps.map((value) => "- " + value), "");
