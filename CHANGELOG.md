@@ -1,5 +1,17 @@
 # Changes / 变更
 
+## 2.4.0 — Classification & publication / 分类与出版
+
+Local random forest evaluation and Quarto/Typst export; semantic HTML replaces raster pages. Online print-to-PDF remains available. Simplified home navigation.
+
+本地分类评估接入报告，HTML 预览替换图片页，支持网页打印和本地 Quarto 出版。移除首页两个 SQL 练习入口。
+
+## 2.3.0 — Report preview / 分析报告预览
+
+Generate local A4 pages for preview and direct PDF download. Include selected topics, use contribution charts for two-date comparisons, and clarify the no-key trial. Increase the localhost connection backlog for concurrent page loads.
+
+第五步支持本地生成报告、加入专题、预览和下载图片版 PDF。两期差额随专题绘图。首页增加试用说明，本地服务扩大并发连接等待队列。
+
 ## 2.2.2 — Engine readiness / 引擎就绪
 
 Separate first-load WebAssembly initialization from the 15-second import budget. The interactive query limit stays at 5 seconds. Run the slow-network regression with BRIEF2BI_SLOW_WASM=1.

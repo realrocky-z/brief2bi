@@ -32,6 +32,13 @@
 \node[unit,right=of export] (report) {\T{报告与证据核对}{Report validation}};
 \node[engine,below=25mm of export] (mcp) {MCP / SQLite};
 \node[unit,right=of mcp] (client) {\T{外部 Agent 客户端}{Agent client}};
+\node[engine,right=of report] (train) {Python / sklearn};
+\node[engine,below=25mm of train] (pub) {Quarto / Typst};
+\node[unit,below=of pub] (pdf) {PDF};
+\draw[wire] ([yshift=2.6mm]report.east) -- node[labeltext,above]{\T{样本}{Rows}} ([yshift=2.6mm]train.west);
+\draw[wire] ([yshift=-2.6mm]train.west) -- node[labeltext,below]{\T{评估}{Scores}} ([yshift=-2.6mm]report.east);
+\draw[wire] (report.south east) -- node[labeltext,above,sloped]{JSON} (pub.north west);
+\draw[wire] (pub.south) -- (pdf.north);
 \begin{scope}[on background layer]
 \node[zone,fit=(brief)(report)] (browser) {};
 \node[zone,fit=(mcp)(client)] (host) {};

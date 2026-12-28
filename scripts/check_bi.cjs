@@ -55,7 +55,7 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("n
  assert.ok(!calls.at(-1).includes("PO-300"));
  await click("db-expand");
  assert.equal(await p.inputValue("#delivery-scope"),"filtered");
- await p.check("#checked-context");
+ await p.click("#report-ai summary");await p.check("#checked-context");
  await click("draft-bi");
  await p.waitForSelector("#save-bi:enabled");
  assert.ok(calls.at(-1).includes("哪种备件欠交最多")&&!calls.at(-1).includes("PO-100"));
@@ -73,12 +73,12 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("n
  console.log("AI proposal, filtered model report and disk zip passed",calls.length);
  await click("db-tab");await click("db-clear");await click("db-report");
  assert.equal(await p.textContent("#db-insight"),"");
- assert.ok(await p.isDisabled("#save-bi"));
+ assert.equal(await p.evaluate(()=>delivery.manifest.mode),"本地模板");
  await p.check("#checked-context");pending=new Promise(resolve=>respond=resolve);
  const sent=p.waitForRequest("https://mock.invalid/**");await click("draft-bi");await sent;
  await click("db-tab");await p.selectOption("#db-v",{label:"PO-300"});respond();pending=null;
  await click("db-report");await p.waitForSelector("#draft-bi:enabled");
- assert.ok(await p.isDisabled("#save-bi"));
+ assert.ok(await p.evaluate(()=>!delivery || delivery.manifest.mode==="本地模板"));
  await click("db-back");
  const project=await save("export");
  assert.ok(!fs.readFileSync(project,"utf8").includes("mock-only"));

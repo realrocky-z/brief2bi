@@ -44,9 +44,9 @@ Registered share of the drop / 注册用户降幅贡献 = (20 − 3461) / (22 �
 
 ## Delivery and recovery / 交付与恢复
 
-Use 基于此视图展开报告 to carry an applied view into reporting. Check all vs filtered rows and the original question. Preview locally or explicitly request a model draft, then review the evidence and export. Topic tables are separate; do not assume they appear in the report.
+Use 基于此视图展开报告 to carry an applied view into reporting. Check all vs filtered rows and the original question. Preview locally or explicitly request a model draft, then review the evidence and export. After calculating a topic, choose 加入报告. A new result of the same type replaces the old one. Recheck your selections after changing scope or rerunning SQL. Print to PDF or use local Quarto or use the analysis ZIP for Markdown and full topic tables.
 
-报告按当前范围生成。专题结果需要另行复核和引用。保存完整项目 JSON 才能迁移数据库。工作区记录、结果 CSV、报告包都不能替代完整项目。历史导入复制来源工作区当前数据库，可能包含追加表。缓存丢失要重选原文件。
+报告按当前范围生成。专题计算后点「加入报告」，同类专题会替换。重跑 SQL 或改变筛选后重新核对选择。浏览器打印与本地 Quarto 共用报告数据，专题表最多显示 12 行、6 列；完整专题表与可复制的 Markdown 在分析工作包中。保存完整项目 JSON 才能迁移数据库。工作区记录、结果 CSV、报告包都不能替代完整项目。历史导入复制来源工作区当前数据库，可能包含追加表。缓存丢失要重选原文件。
 
 Duplicate names get .1, .2, etc. History points to the current source workspace, not an immutable snapshot. Re-select the source if storage has been cleared. Export a full project before switching browser or port. Never commit it.
 

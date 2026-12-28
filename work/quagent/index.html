@@ -2,19 +2,19 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brief2BI v2.2.2 · Agent 数据分析</title>
-<link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="css/quagent.css"><link rel="stylesheet" href="css/forge.css?v=222">
-<link rel="stylesheet" href="css/board.css?v=222">
+<title>Brief2BI v2.4.0 · Agent 数据分析</title>
+<link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="css/quagent.css"><link rel="stylesheet" href="css/forge.css?v=240">
+<link rel="stylesheet" href="css/board.css?v=240">
 </head>
 <body class="lab-page forge-page">
-<header class="lab-nav forge-nav"><a class="lab-back" href="guide.html">指南 · Guide</a><a class="lab-nav-title" href="index.html">Brief2BI v2.2.2</a><button disabled data-boot id="open-settings" class="forge-nav-settings" type="button">Agent API 设置</button><a class="lab-pdf" href="practice.html">SQL Practice</a></header>
+<header class="lab-nav forge-nav"><a class="lab-back" href="guide.html">指南 · Guide</a><a class="lab-nav-title" href="index.html">Brief2BI v2.4.0</a><button disabled data-boot id="open-settings" class="forge-nav-settings" type="button">Agent API 设置</button></header>
 <main class="lab-main forge-main">
 <nav class="forge-stepper" aria-label="工作台步骤"><span class="forge-step is-active" data-step-marker="data"><i>1</i>导入数据</span><span class="forge-step-line"></span><span class="forge-step" data-step-marker="context"><i>2</i>明确业务口径</span><span class="forge-step-line"></span><span class="forge-step" data-step-marker="review"><i>3</i>生成并检查</span><span class="forge-step-line"></span><span class="forge-step" data-step-marker="analysis"><i>4</i>SQL 工作台</span><span class="forge-step-line"></span><span class="forge-step" data-step-marker="board"><i>5</i>分析与交付</span></nav>
 <p id="step-note" role="status" style="text-align:center"></p>
 <section id="view-home" class="forge-view forge-home-view">
-<div class="forge-home-copy"><h1>From brief to<br><em>business insight.</em></h1><p class="forge-lead">从业务问题出发，核对查询、探索图表、回查报告证据。无需密钥即可试用。</p><div class="forge-home-actions"><button disabled data-boot id="start-new" class="primary forge-cta forge-magnetic">加载中… / Loading</button><button disabled data-boot id="restore-home" class="forge-secondary forge-magnetic">打开已保存项目</button><input id="project-file" type="file" accept=".json" hidden></div></div>
-<a id="download-workbench" class="forge-home-art forge-download-card forge-magnetic" href="../../brief2bi.zip" download="brief2bi-2.2.2.zip" aria-label="下载当前版本与中英双语文档"><div class="forge-art-orbit orbit-one"></div><div class="forge-art-orbit orbit-two"></div><div class="forge-art-sheet"><span>BUSINESS DATA</span><b>orders.csv</b><i></i><i></i><i></i><div class="forge-art-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v15m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>SQL WORKSPACE</span><code>SELECT · JOIN · CHECK</code><span class="forge-download-prompt">下载当前版本 · Download ZIP</span></div><div class="forge-art-spark" aria-hidden="true">✳</div><span class="forge-download-hint" aria-hidden="true">Brief2BI · ZIP · v2.2.2</span></a>
-<nav class="forge-home-links"><a class="forge-link-chip forge-magnetic" href="practice.html">Browse the 24 SQL exercises</a><a class="forge-link-chip forge-magnetic" href="guide.html#english">使用指南 · English guide</a></nav>
+<div class="forge-home-copy"><h1>From brief to<br><em>business insight.</em></h1><p class="forge-lead">从业务问题出发，由 AI 为您分析需求、编写 SQL、搭建数据看板并撰写分析报告。无需密钥即可立刻试<span style="white-space:nowrap">用<button type="button" id="trial-help" aria-label="试用与密钥说明" aria-describedby="trial-tip">?</button>。</span><span id="trial-tip" role="tooltip" hidden>提供示例数据与示例分析。让 AI 分析自定义数据或处理自定义任务时，需要配置 API 密钥。本地查询、看板和模板报告无需密钥。</span></p><div class="forge-home-actions"><button disabled data-boot id="start-new" class="primary forge-cta forge-magnetic">加载中… / Loading</button><button disabled data-boot id="restore-home" class="forge-secondary forge-magnetic">打开已保存项目</button><input id="project-file" type="file" accept=".json" hidden></div></div>
+<a id="download-workbench" class="forge-home-art forge-download-card forge-magnetic" href="../../brief2bi.zip" download="brief2bi-2.4.0.zip" aria-label="下载当前版本与中英双语文档"><div class="forge-art-orbit orbit-one"></div><div class="forge-art-orbit orbit-two"></div><div class="forge-art-sheet"><span>BUSINESS DATA</span><b>orders.csv</b><i></i><i></i><i></i><div class="forge-art-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v15m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>SQL WORKSPACE</span><code>SELECT · JOIN · CHECK</code><span class="forge-download-prompt">下载当前版本 · Download ZIP</span></div><div class="forge-art-spark" aria-hidden="true">✳</div><span class="forge-download-hint" aria-hidden="true">Brief2BI · ZIP · v2.4.0</span></a>
+<nav class="forge-home-links"><a class="forge-link-chip forge-magnetic" href="guide.html#english">使用指南 · English guide</a></nav>
 <section class="forge-workspaces" aria-labelledby="workspace-heading"><div class="forge-workspaces-head"><div><p class="forge-eyebrow">工作区</p><h2 id="workspace-heading">任务留档在这里</h2></div><button disabled data-boot id="workspace-new" class="forge-secondary">新建工作区</button></div><div id="workspace-list" class="forge-workspace-list"></div><p id="workspace-empty" class="forge-help">先新建工作区，再导入数据。任务、核对结果和评价都会留在工作区里。</p></section>
 </section>
 <section id="view-setup" class="forge-view" hidden>
@@ -38,8 +38,8 @@
 <p id="status" role="status" aria-live="polite">尚未载入数据。</p><div class="forge-analysis-layout"><aside class="forge-panel forge-schema-panel"><p class="forge-eyebrow">数据来源</p><h2>表与字段</h2><div id="analysis-schema"></div></aside><section class="forge-panel forge-editor"><div class="forge-editor-head"><div><p class="forge-eyebrow">SQL 查询</p><h2>查询编辑器</h2></div><span class="forge-pill">SQLite · 只读</span></div><label for="sql">查询语句</label><textarea id="sql" spellcheck="false" placeholder="SELECT * FROM your_table LIMIT 20;"></textarea><div class="forge-actions"><button id="run" class="primary" disabled>运行查询</button><button id="plan" disabled>执行计划</button><button id="save" disabled>保存查询</button><button id="csv" disabled>导出结果 CSV</button><button id="interpret-results" class="forge-secondary" type="button" disabled>解读一下</button><button id="export-result-interpretation" class="forge-secondary" type="button" disabled>导出解读</button></div><div id="result" class="forge-result"><p class="forge-empty">运行查询后，在这里检查结果。</p></div><section id="result-interpretation" class="forge-result-interpretation" aria-live="polite" hidden></section><p class="forge-help forge-result-sharing">点击“解读一下”会把最初的问题、业务口径、当前 SQL 和最多 50 行结果发送给设置中的模型。</p><div class="forge-query-board"><div class="forge-query-board-head"><h3>本次查询</h3><div class="forge-actions"><button id="export-all-results" class="forge-secondary" type="button">导出全部结果</button><button id="run-all-queries" class="forge-secondary" type="button">全部运行</button></div></div><div id="queries"></div></div><details><summary>运行记录</summary><pre id="log">暂无记录</pre></details></section><aside class="forge-panel forge-analysis-notes"><p class="forge-eyebrow">业务口径</p><h2>已确认的分析依据</h2><div id="notes-summary"></div><a href="guide.html">使用与复现说明</a><p class="forge-help">结果需要结合业务定义复核。工作台不会只凭“SQL 能运行”判断结论正确。</p><div class="forge-task-ledger"><p class="forge-eyebrow">任务台账</p><h2>已记录 <span id="task-count">0</span> 轮</h2><div id="task-list"></div></div><div class="forge-run-log"><p class="forge-eyebrow">运行日志</p><h2>最近运行</h2><div id="run-log"></div></div></aside></div>
 </section>
 <section id="view-board" class="forge-view" hidden>
-<div class="db-row db-topbar"><button id="db-back" class="db-back"><span class="db-icon-back" aria-hidden="true"></span>SQL 工作台</button><span class="forge-eyebrow">05 / 分析与交付 · v2.2.2</span><span id="db-agent-status" role="status"></span><button id="db-agent-connect" type="button">连接 BI Agent API</button></div>
-<div class="db-heading"><p class="db-heading-kicker">ANALYSIS WORKSPACE</p><h1 id="db-title"></h1><p id="db-question"></p></div>
+<div class="db-row db-topbar"><button id="db-back" class="db-back"><span class="db-icon-back" aria-hidden="true"></span>SQL 工作台</button><span class="forge-eyebrow">05 / 分析与交付 · v2.4.0</span><span id="db-agent-status" role="status"></span><button id="db-agent-connect" type="button">连接 BI Agent API</button></div>
+<div class="db-heading"><p class="db-heading-kicker">ANALYSIS WORKSPACE</p><h1 id="db-title"></h1></div>
 <div class="db-row db-navigation" aria-label="分析视图"><div class="db-tabs"><button class="primary" id="db-tab" aria-pressed="true">交互看板</button><button id="db-report" aria-pressed="false">分析报告</button></div><button id="db-source" class="db-source-button">数据与 SQL<span class="db-icon-down" aria-hidden="true"></span></button></div>
 <div id="db-main">
 <div class="db-row db-config">
@@ -51,13 +51,13 @@
 <div class="db-row" id="db-actions">
 <button id="db-drill">下钻选值</button><button id="db-undo">上钻一级</button><button id="db-clear">清除筛选</button>
 <button id="db-go-change">异动分析</button><button id="db-go-topic">专题分析</button><button id="db-go-query">查看联动 SQL</button>
-<small>也可直接点击主图或交叉图的数据点下钻</small></div>
+<button class="primary" id="db-finish">生成分析报告</button></div>
 <div class="db-plots">
 <article><div class="db-row"><h3 id="db-head"></h3><select id="db-kind" aria-label="主图类型"><option value="rank">条形排名</option><option value="bar">柱状图</option><option value="line">时间折线</option><option value="pie">环形占比</option><option value="scatter">散点图</option></select></div>
-<div id="db-left"></div><div class="db-row"><small>点击数据点下钻 · 可滚动缩放长序列</small><button id="db-png">下载主图 PNG</button></div></article>
-<article><div class="db-row"><h3>交叉分析</h3><label>分组 <select id="db-other"></select></label></div><div id="db-right"></div><small>选择另一维度，与主图和明细联动</small></article>
+<div id="db-left"></div><div class="db-row"><button id="db-png">下载主图 PNG</button></div></article>
+<article><div class="db-row"><h3>交叉分析</h3><label>分组 <select id="db-other"></select></label></div><div id="db-right"></div></article>
 </div>
-<article><div class="db-row"><h3>异动分析</h3><label>比较日期 <select id="db-date"></select></label><label>阈值 % <input id="db-limit" type="number" value="20" min="0" max="10000"></label></div><p id="db-delta"></p><div id="db-changes" class="db-scroll"></div></article>
+<article><div class="db-row"><h3>异动分析</h3><label>比较日期 <select id="db-date"></select></label><label>涨跌达到（%） <input id="db-limit" type="number" value="20" min="0" max="10000"></label></div><p id="db-delta"></p><div id="db-changes" class="db-scroll"></div></article>
 <article id="db-evidence"><div class="db-row"><h3>查询证据</h3><button id="db-csv">筛选结果 CSV</button><button id="db-json">导出看板配置</button></div>
 <p id="db-filter"></p><div id="db-table" class="db-scroll"></div>
 <h3>来源 SQL</h3><pre id="db-origin"></pre><h3>当前筛选对应的只读 SQL</h3><pre id="db-query"></pre>
@@ -93,8 +93,8 @@ window.chartReady = new Promise(resolve => {
   script.src = "vendor/dist/echarts.min.js";
   document.head.append(script);
 });
-</script><script src="js/board-core.js?v=222"></script>
-<script src="js/analysis-change.js?v=222"></script><script src="js/analysis-templates.js?v=222"></script><script src="js/topics.js?v=222"></script>
-<script src="js/analysis-workflow.js?v=222"></script><script src="js/forge.js?v=222"></script><script src="js/delivery.js?v=222"></script><script src="js/board.js?v=222"></script>
-<script src="js/ask.js?v=222"></script>
+</script><script src="js/board-core.js?v=240"></script>
+<script src="js/analysis-change.js?v=240"></script><script src="js/analysis-templates.js?v=240"></script><script src="js/topics.js?v=240"></script>
+<script src="js/analysis-workflow.js?v=240"></script><script src="js/forge.js?v=240"></script><script src="js/report.js?v=240"></script><script src="js/delivery.js?v=240"></script><script src="js/board.js?v=240"></script>
+<script src="js/ask.js?v=240"></script>
 </body></html>

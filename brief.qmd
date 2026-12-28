@@ -1,0 +1,37 @@
+---
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 19mm
+      y: 21mm
+---
+
+```{=typst}
+#let d = json("facts.json")
+#set text(font: ("Libertinus Serif", "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC"), size: 10.5pt, lang: "zh")
+#let accent = rgb("#14645c")
+#set page(header: [#text(fill: accent, weight: "bold")[Brief2BI  /  ANALYTICS] #h(1fr) #d.date], numbering: "1 / 1")
+#set par(leading: .72em)
+#text(size:19pt,weight:"bold",d.title)
+#line(length:100%,stroke:1pt+accent)
+#for s in d.sections {
+  block(above: 18pt, below: 5pt, sticky: true, text(size:13pt,weight:"bold",fill:accent,s.name))
+  for p in s.lines { block(below:7pt, p) }
+  if "bars" in s {
+    block(above:8pt,below:6pt,text(weight:"bold",s.caption))
+    for bar in s.bars {
+      grid(columns:(25%,55%,20%),align:horizon,
+        bar.label,rect(width:bar.width * 100%,height:9pt,fill:if bar.negative {rgb("#ac4633")} else {accent}),align(right,bar.value))
+      v(4pt)
+    }
+  }
+  if s.rows.len()>0 {
+    set text(size:9pt)
+    table(columns:(1fr,) * s.rows.first().len(),inset:5pt,stroke:(x,y)=>(bottom:0.45pt+rgb("#c8d6da")),
+      fill:(x,y)=>if y==0 {rgb("#e2efed")},
+      table.header(..s.rows.first()),..s.rows.slice(1).flatten())
+  }
+  if s.source!="" { block(text(size:8.5pt,fill:rgb("#485c62"),s.source)) }
+}
+```

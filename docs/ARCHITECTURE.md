@@ -6,7 +6,7 @@
 
 图 1：下钻生成的查询返回编辑器，由用户决定是否重跑。完整项目把数据库与工作区状态写入同一个文件。MCP 读取文件，不订阅浏览器中的实时变化。
 
-[中文图](architecture-zh.png) · [中文 PDF](architecture-zh.pdf) · [English PDF](architecture-en.pdf) · [TikZ source](architecture-zh.tex) · [English wrapper](architecture-en.tex)
+[中文图](architecture-zh.png) · [中文 PDF](architecture-cn.pdf) · [English PDF](architecture-en.pdf) · [TikZ source](architecture-zh.tex) · [English wrapper](architecture-en.tex)
 
 Rebuild in docs with XeLaTeX (standalone, ctex, TikZ, Windows fonts). 中文版和英文版共享一个图形定义，分别编译两个 tex 文件。
 
@@ -46,3 +46,9 @@ Paths below are relative to work/quagent/js unless noted. The browser runs SQL l
 Browser storage is origin-scoped (localStorage + IndexedDB). Exports contain plain data. Use trusted projects only. Keep the server on loopback and the project file outside the source directory. A dashboard reflects returned rows, not necessarily the full database. A saved rating is context, not model training.
 
 工作区按站点保存在浏览器，完整项目文件没有加密。不要把本地服务暴露到公网，不要导入不可信项目。看板最多读取 1,000 行，超出时先在 SQL 汇总。样本和评分不能证明模型准确率。跨查询自动关联、原生 Power BI 发布与多人权限管理不在当前版本内。
+
+## Classification & publishing / 分类与出版
+
+The loopback server accepts selected rows at /api/classify. ColumnTransformer → StandardScaler → random forest (100 trees, depth ≤20); fit after stratified 80:20 split, seed 42. Iris adds products and ratios. Results are discarded on report invalidation. The model is not persisted. /api/publish renders a fixed brief.qmd with Quarto + Typst in a temporary directory. Only data JSON changes; no submitted code is executed.
+
+训练以筛选快照为准。评估仅针对一次分层留出，不能代替跨时段验证。报告预览和出版共享结构化数据，版式不同。参考 [Urban Institute Fact Sheet](https://github.com/UrbanInstitute/urbntemplates/tree/main/inst/templates) 的标题、表格、来源层级与 [Monash 咨询报告](https://github.com/quarto-monash/report) 的 Quarto/Typst 出版路径。独立编写模板，未复制机构代码、商标或字体。

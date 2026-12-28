@@ -53,3 +53,23 @@ for (const entry of document.querySelectorAll("button[data-boot]")) {
     entry.disabled = false;
   }
 }
+(()=>{
+  const btn=document.getElementById("trial-help"),tip=document.getElementById("trial-tip");
+  document.body.append(tip);
+  const hide=()=>tip.hidden=true;
+  function show(e){
+    const box=btn.getBoundingClientRect();
+    const x=e?.clientX??box.right,y=e?.clientY??box.bottom;
+    tip.hidden=false;
+    tip.style.left=Math.max(12,Math.min(x+14,innerWidth-tip.offsetWidth-12))+"px";
+    tip.style.top=Math.max(12,y+16+tip.offsetHeight>innerHeight-12?y-tip.offsetHeight-16:y+16)+"px";
+  }
+  btn.onpointerenter=btn.onpointermove=show;
+  btn.onpointerleave=e=>{if(e.pointerType!=="touch")hide()};
+  btn.onfocus=()=>show();
+  btn.onclick=()=>show();
+  btn.onblur=hide;
+  document.addEventListener("pointerdown",e=>{if(e.target!==btn)hide()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
+  window.addEventListener("scroll",hide,true);
+})();

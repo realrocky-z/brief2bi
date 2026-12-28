@@ -14,7 +14,7 @@ docs/GUIDE.md
 docs/architecture-en.pdf
 docs/architecture-en.png
 docs/architecture-en.tex
-docs/architecture-zh.pdf
+docs/architecture-cn.pdf
 docs/architecture-zh.png
 docs/architecture-zh.tex
 docs/board.png
@@ -52,6 +52,7 @@ work/quagent/js/forge-core.js
 work/quagent/js/forge-worker.js
 work/quagent/js/forge.js
 work/quagent/js/guard.js
+work/quagent/js/report.js
 work/quagent/js/topics.js
 work/quagent/js/worker.js
 work/quagent/practice.html
@@ -76,3 +77,6 @@ work/quagent/vendor/fflate.min.js
 work/quagent/vendor/licenses/LICENSE-d3
 work/quagent/vendor/sql-wasm.js
 work/quagent/vendor/sql-wasm.wasm
+analysis_local.py
+brief.qmd
+scripts/check_pipeline.cjs

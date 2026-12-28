@@ -30,7 +30,7 @@
       const prev=series[i];
       const diff=value==null||prev.value==null?null:value-prev.value;
       const pct=diff==null||!prev.value?null:100*diff/Math.abs(prev.value);
-      return {from:prev.key,to:key,value,diff,pct,flag:pct!=null && Math.abs(pct)>=threshold};
+      return {from:prev.key,to:key,previous:prev.value,value,diff,pct,flag:pct!=null && Math.abs(pct)>=threshold};
     });
   }
   function filteredSql(sql,columns,filters){

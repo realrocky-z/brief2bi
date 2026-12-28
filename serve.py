@@ -215,6 +215,11 @@ def analyze_with_tools(payload):
         conn.close()
 
 
+class ForgeServer(ThreadingHTTPServer):
+    # Multiple tabs may request the local scripts and WASM simultaneously.
+    request_queue_size = 64
+
+
 class ForgeHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -298,6 +303,19 @@ class ForgeHandler(SimpleHTTPRequestHandler):
                 self.send_json(413, {"error": "Request is empty or too large"})
                 return
             payload = json.loads(self.rfile.read(length))
+            if self.path in ("/api/classify","/api/publish"):
+                if self.headers.get_content_type() != "application/json" or self.headers.get("Origin") not in self.allowed_origins():
+                    return self.send_json(403, {"error":"Local browser only"})
+                import analysis_local
+                if self.path == "/api/classify":
+                    return self.send_json(200, analysis_local.classify(payload))
+                pdf = analysis_local.publish(payload)
+                self.send_response(200)
+                self.send_header("Content-Type","application/pdf")
+                self.send_header("Content-Length",str(len(pdf)))
+                self.end_headers()
+                self.wfile.write(pdf)
+                return
             if self.path == "/api/config":
                 provider = str(payload.get("provider", "")).lower()
                 key = str(payload.get("api_key", "")).strip()
@@ -356,4 +374,4 @@ class ForgeHandler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     print(f"Brief2BI: http://127.0.0.1:{PORT}/work/quagent/", flush=True)
     print("Model calls are optional and may send data to your configured provider.", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", PORT), ForgeHandler).serve_forever()
+    ForgeServer(("127.0.0.1", PORT), ForgeHandler).serve_forever()
