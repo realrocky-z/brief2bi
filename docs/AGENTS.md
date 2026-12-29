@@ -8,6 +8,14 @@ Use Agent API 设置 for an OpenAI-compatible Chat Completions endpoint or Anthr
 
 设置协议、可信服务地址、模型和 Key。先在「问 Agent」发送不含业务数据的问题，再决定是否勾选上下文。刷新后重填 Key。模拟建议、本地规则与真实模型调用是三条不同路径。
 
+## Why MCP? / 为什么用 MCP？
+
+The browser calls the configured model API directly; it does not start an MCP process. MCP standardizes how a **host** discovers tools, reads context and calls SQLite on an exported snapshot. A different client can reuse the same server without a provider-specific database adapter. It does not synchronize open tabs or improve SQL accuracy by itself.
+
+网页内使用模型只需要对应服务的 API。下载 ZIP 后，先用第四步导出完整项目，再让客户端启动本地 Python 进程。连接的是导出时的快照，不是正在编辑的网页或生产库。更换模型不需要改查询工具；更换客户端时按各自配置注册。完整项目含未加密数据，调用结果可能进入客户端模型，先用合成数据核对权限。不要将项目或配置提交到仓库。
+
+Verification: install `npm install --no-save --package-lock=false @modelcontextprotocol/sdk@1.32.3` in a test checkout, then `node scripts/check_mcp.cjs`. A successful SDK test checks stdio interoperability, not every host's UI or model. For manual acceptance, list the five tools and ask the client to inspect the schema before running a known total. Compare with the web result for the same snapshot.
+
 ## MCP over stdio / 本地工具
 
 Export the **full project JSON** from ④. Keep it outside the repository. Use Python 3.11+ with sqlite3.Connection.deserialize. Configure a compatible client to launch this process; the HTTP server need not be running. Replace all paths.
@@ -51,7 +59,7 @@ For DSH or another host, verify stdio support and map command and args to its cu
 | describe_table | table | Column types and keys / 字段类型和主键 |
 | run_readonly_sql | sql, purpose | Single SELECT or WITH, at most 50 rows / 单条只读查询 |
 
-Resources: sqlforge://project/context and sqlforge://project/skill. Legacy URIs are intentional. Prompts: analyze_business_question, interpret_query_results, prepare_bi_report. 提示模板用于组织模型任务，不能代替模型或自动发布。
+Resources: brief2bi://project/context and brief2bi://project/skill. Use the URIs returned by resources/list. Prompts: analyze_business_question, interpret_query_results, prepare_bi_report. 提示模板用于组织模型任务，不能代替模型或自动发布。
 
 **Test prompt / 验证提示**: Read the brief and list tables. For bike_day, compare Oct 28–29, 2012 by rider type. Return the SQL, totals, segment deltas and one alternative explanation to check. Do not publish. / 先读取口径和表名，比较两天的租赁量。给出 SQL、两日总量、分组差额和一个待查假设，不发布。
 

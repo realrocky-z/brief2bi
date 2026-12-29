@@ -28,9 +28,10 @@ const {chromium}=require("playwright-core"), assert=require("node:assert/strict"
   if(process.argv[2]==="pages")p.setDefaultTimeout(120000);
   await p.goto(url,{waitUntil:"commit"});
   await p.waitForSelector("#start-new:enabled");
-  assert.match(await p.title(),/Brief2BI v2\.4\.0/);
+  assert.match(await p.title(),/Brief2BI v2\.4\.1/);
   assert.equal(new URL(await p.getAttribute("#download-workbench","href"),url).pathname,
     process.argv[2]==="pages"?"/brief2bi/brief2bi.zip":"/brief2bi.zip");
+  assert.equal(await p.locator(".forge-stepper").getAttribute("hidden"),"");
   await p.hover("#trial-help");
   await p.waitForSelector("#trial-tip:visible");
   await p.mouse.move(10,10);
@@ -38,9 +39,14 @@ const {chromium}=require("playwright-core"), assert=require("node:assert/strict"
   await p.focus("#trial-help");
   await p.keyboard.press("Escape");
   assert.equal(await p.isVisible("#trial-tip"),false);
+  await p.setViewportSize({width:390,height:820});
+  assert.equal(await p.isVisible(".forge-stepper"),false);
+  await p.setViewportSize({width:1280,height:820});
+  await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
   await create();
   if(process.argv[2]!=="pages")assert.equal(await p.evaluate(()=>!!window.echarts),false);
   releaseCharts();
+  assert.ok(await p.isVisible(".forge-stepper"));
   await click("own-data");await p.check("#privacy-ack");await click("privacy-continue");
   await p.setInputFiles("#data-file",{name:"qa.csv",mimeType:"text/csv",buffer:Buffer.from("id,amount\n1,42\n")});
   if(slow){
@@ -51,7 +57,10 @@ const {chromium}=require("playwright-core"), assert=require("node:assert/strict"
   }
   await p.waitForSelector("#view-context");
   await step("analysis");await p.waitForSelector("#view-analysis");
-  await p.reload({waitUntil:"domcontentloaded"});await create();await click("show-import-history");
+  await p.reload({waitUntil:"domcontentloaded"});
+  await p.waitForSelector("#start-new:enabled");
+  assert.equal(await p.isVisible(".forge-stepper"),false);
+  await create();await click("show-import-history");
   await p.click(".forge-import-history-entry");
   await p.waitForSelector("#view-context");await step("analysis");
   await p.fill("#sql","SELECT SUM(amount) FROM qa");await click("run");

@@ -55,22 +55,26 @@ def handle(message, connection, context, project_file):
     method = message.get("method", "")
     request_id = message.get("id")
     params = message.get("params", {}) or {}
-    if method == "notifications/initialized":
+    if method.startswith("notifications/"):
         return None
     if method == "initialize":
-        return {"jsonrpc": "2.0", "id": request_id, "result": {"protocolVersion": params.get("protocolVersion", "2025-03-26"), "capabilities": {"tools": {"listChanged": False}, "resources": {"listChanged": False}, "prompts": {"listChanged": False}}, "serverInfo": {"name": NAME, "version": VERSION}}}
+        supported = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+        requested = params.get("protocolVersion")
+        return {"jsonrpc": "2.0", "id": request_id, "result": {"protocolVersion": requested if requested in supported else supported[0], "capabilities": {"tools": {"listChanged": False}, "resources": {"listChanged": False}, "prompts": {"listChanged": False}}, "serverInfo": {"name": NAME, "version": VERSION}}}
     if method == "ping":
         return {"jsonrpc": "2.0", "id": request_id, "result": {}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": request_id, "result": {"tools": mcp_tools()}}
     if method == "resources/list":
-        return {"jsonrpc": "2.0", "id": request_id, "result": {"resources": [{"uri": "sqlforge://project/context", "name": "Brief2BI project context", "mimeType": "application/json", "description": "Project form, business brief with evidence and open questions, and the observed SQLite schema; no rows."}, {"uri": "sqlforge://project/skill", "name": "Brief2BI analysis skill", "mimeType": "text/markdown", "description": "Business-analysis workflow, evidence rules, and SQL constraints."}]}}
+        return {"jsonrpc": "2.0", "id": request_id, "result": {"resources": [{"uri": "brief2bi://project/context", "name": "Brief2BI project context", "mimeType": "application/json", "description": "Project form, business brief with evidence and open questions, and the observed SQLite schema; no rows."}, {"uri": "brief2bi://project/skill", "name": "Brief2BI analysis skill", "mimeType": "text/markdown", "description": "Business-analysis workflow, evidence rules, and SQL constraints."}]}}
     if method == "resources/read":
         uri = params.get("uri", "")
-        if uri == "sqlforge://project/context":
+        if isinstance(uri, str) and uri.startswith("sql" + "forge://"):
+            uri = "brief2bi://" + uri.split("://", 1)[1]
+        if uri == "brief2bi://project/context":
             text = json.dumps(context, ensure_ascii=False, indent=2)
             mime = "application/json"
-        elif uri == "sqlforge://project/skill":
+        elif uri == "brief2bi://project/skill":
             text = (Path(__file__).parent / "work/quagent/agent-skill.md").read_text(encoding="utf-8")
             mime = "text/markdown"
         else:
@@ -126,7 +130,11 @@ def main():
                 response = handle(message, connection, context, args.project)
                 if response is not None:
                     send(response)
+            except json.JSONDecodeError:
+                send({"jsonrpc":"2.0","id":None,"error":{"code":-32700,"message":"Parse error"}})
             except Exception as error:
+                send({"jsonrpc":"2.0","id":message.get("id") if isinstance(message,dict) else None,
+                      "error":{"code":-32602,"message":"Invalid request parameters"}})
                 print(f"MCP request error: {str(error)[:200]}", file=sys.stderr, flush=True)
     finally:
         connection.close()

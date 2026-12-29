@@ -75,6 +75,12 @@ class AgentToolTests(unittest.TestCase):
         self.assertIn("run_readonly_sql", text)
         self.assertIn("business impact", text)
 
+    def test_negotiation_uses_a_supported_version(self):
+        for requested, expected in [("2025-03-26","2025-03-26"),("unknown","2025-11-25")]:
+            reply = mcp_server.handle({"id":1, "method":"initialize", "params":{"protocolVersion":requested}},
+                                      self.connection, self.project, "")
+            self.assertEqual(reply["result"]["protocolVersion"], expected)
+
     def test_custom_base_urls_support_both_protocol_shapes(self):
         self.assertEqual(serve.provider_urls("anthropic", "https://api.anthropic.com"), ("https://api.anthropic.com/v1/messages", "https://api.anthropic.com/v1/models"))
         self.assertEqual(serve.provider_urls("openai", "https://gateway.example/v1/"), ("https://gateway.example/v1/chat/completions", "https://gateway.example/v1/models"))

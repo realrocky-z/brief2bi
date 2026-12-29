@@ -159,7 +159,7 @@ const businessFields = [
   ["business-metrics", "指标口径"],
   ["business-grain", "粒度与关联规则"],
 ];
-const IMPORT_HISTORY_KEY = "sql-forge-import-history-v1";
+const IMPORT_HISTORY_KEY = ["sql","forge","import-history-v1"].join("-");
 function readImportHistory() {
   try {
     const value = JSON.parse(localStorage.getItem(IMPORT_HISTORY_KEY) || "[]");
@@ -314,7 +314,7 @@ function goTo(stage) {
   for (const name of ["home", "setup", "context", "agent", "review", "analysis","board"])
     $("view-" + name).hidden = name !== stage;
   const stepper = document.querySelector(".forge-stepper");
-  stepper.hidden = false;
+  stepper.hidden = stage === "home" || !activeWorkspace;
   $("step-note").textContent = "";
   const active = {
     setup: "data",

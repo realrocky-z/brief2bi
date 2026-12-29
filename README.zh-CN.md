@@ -6,13 +6,17 @@
 
 [English](README.md) · [使用说明](docs/GUIDE.md) · [接入 Agent](docs/AGENTS.md) · [技术架构](docs/ARCHITECTURE.md) · [版本记录](CHANGELOG.md)
 
-**v2.4.0，原 SQL Forge。** 从业务问题出发，在本地检查查询口径、交互下钻，再把可复核的发现写进报告。模型可以提方案，计算和图表使用实际查询结果。
+**v2.4.1** 从业务问题出发，在本地检查查询口径、交互下钻，再把可复核的发现写进报告。模型可以提方案，计算和图表使用实际查询结果。
 
 ![2012 年 10 月共享单车日租赁量与用户构成](docs/board.png)
 
+[44 秒操作演示](https://realrocky-z.github.io/brief2bi/work/quagent/guide.html) · [SQL 语义验收与边界](docs/RELIABILITY.md)
+
+网页通过 API 使用模型。MCP 让本地客户端复用导出项目的上下文和只读工具，不会同步网页状态。
+
 ## 不用 API，先跑一个案例
 
-完整解压 v2.4.0 部署包。在含 serve.py 的目录打开终端，使用 Python 3.11 或更高版本运行：
+完整解压 v2.4.1 部署包。在含 serve.py 的目录打开终端，使用 Python 3.11 或更高版本运行：
 
 ```sh
 python serve.py

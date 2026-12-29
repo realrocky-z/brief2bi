@@ -71,5 +71,5 @@ for (const entry of document.querySelectorAll("button[data-boot]")) {
   btn.onblur=hide;
   document.addEventListener("pointerdown",e=>{if(e.target!==btn)hide()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
-  window.addEventListener("scroll",hide,true);
+  window.addEventListener("scroll",()=>{if(!btn.matches(":hover"))hide()},true);
 })();

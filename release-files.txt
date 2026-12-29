@@ -80,3 +80,7 @@ work/quagent/vendor/sql-wasm.wasm
 analysis_local.py
 brief.qmd
 scripts/check_pipeline.cjs
+scripts/check_mcp.cjs
+work/quagent/walkthrough.mp4
+docs/RELIABILITY.md
+scripts/check_semantics.py

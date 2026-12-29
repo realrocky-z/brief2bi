@@ -6,15 +6,19 @@
 
 [简体中文](README.zh-CN.md) · [Walkthrough](docs/GUIDE.md) · [Connect an agent](docs/AGENTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Changes](CHANGELOG.md)
 
-**v2.4.0 · A local-first business analytics workbench for analysts and their agents.** Previously SQL Forge.
+**v2.4.1 · A local-first business analytics workbench for analysts and their agents.**
 
 Which riders accounted for a sudden fall in rentals? Inspect the SQL, click the dip to see its underlying rows, then split the change by rider type. The arithmetic stays local. You can ask a model to propose a view or explain results and check its claims against the same data.
 
 ![October 2012 rentals by day and rider type, from the bundled UCI Bike Sharing data](docs/board.png)
 
+[44-second walkthrough](https://realrocky-z.github.io/brief2bi/work/quagent/guide.html) · [Semantic checks and limitations](docs/RELIABILITY.md)
+
+The web app uses a model API. MCP lets local clients share tools over an exported snapshot, not a live browser session.
+
 ## Try it without a key
 
-Extract the v2.4.0 ZIP or open the repository root. With Python 3.11+ and a modern browser, run in the directory containing serve.py:
+Extract the v2.4.1 ZIP or open the repository root. With Python 3.11+ and a modern browser, run in the directory containing serve.py:
 
 ```sh
 python serve.py
