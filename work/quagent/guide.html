@@ -11,7 +11,7 @@ nav a:first-child{margin-right:auto;text-decoration:none;font:italic bold 24px G
 header{padding:52px 0 26px}small,dt{color:#95512c;font:600 13px/1.6 system-ui;letter-spacing:.13em}
 h1{font:600 clamp(30px,4vw,47px)/1.35 "Songti SC","SimSun",serif;letter-spacing:.025em;margin:12px 0}
 p,dd{color:#47564f;margin:6px 0}video{width:100%;display:block;background:#163830;border-radius:12px}
-figure{margin:0}figcaption{font-size:14px;margin:10px 0 36px;color:#596962}
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 24px}.films h2{font-size:19px;margin-bottom:12px}video{aspect-ratio:16/9}figure{margin:0}figcaption{font-size:14px;margin:10px 0 36px;color:#596962}
 section{border-top:1px solid #dadad1;padding:28px 0}h2{font-size:23px;line-height:1.45;margin:0 0 18px}
 dl{display:grid;grid-template-columns:155px 1fr;gap:23px 22px}dt{padding-top:4px;font-size:15px;letter-spacing:.045em}dd{margin:0}
 code{color:#20584b;background:#e7eee8;padding:2px 5px;overflow-wrap:anywhere}
@@ -21,17 +21,22 @@ footer{padding:16px 0 50px} @media(max-width:640px){dl{display:block}dt{margin:2
 <main><header><small>FIELD GUIDE　 /　 01</small>
 <h1>从业务问题到分析报告</h1>
 <p>一次租赁量骤降，哪类用户贡献了更多降幅？跟随演示，从原始记录查到分组差额。全程无需密钥。</p></header>
-<figure><video controls playsinline preload="metadata" aria-label="共享单车操作演示，含中文字幕和原创配乐" src="walkthrough.mp4"></video>
-<figcaption>44 秒　·　中文操作字幕　·　<a href="walkthrough.mp4" download>下载视频</a>　·　<a href="#steps">阅读操作步骤</a></figcaption></figure>
+<div class="films">
+<figure id="pulse"><h2>产品短片 · Pulse V2</h2><video controls playsinline preload="none" poster="pulse-v2.jpg" aria-label="Brief2BI Pulse V2 宣传片" src="pulse-v2.mp4"></video>
+<figcaption>36 秒　·　从趋势到结论　·　<a href="pulse-v2.mp4" download>下载宣传片</a></figcaption></figure>
+<figure id="tutorial"><h2>跟着做 · 操作演示 V2</h2><video controls playsinline preload="none" poster="guide-v2.jpg" aria-label="共享单车操作视频 V2，含中文字幕" src="guide-v2.mp4"></video>
+<figcaption>1 分 14 秒　·　从导入到 PDF　·　<a href="guide-v2.mp4" download>下载操作视频</a></figcaption></figure>
+</div>
+<script>document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()})))</script>
 <section id="steps"><h2>沿着一次异动，核对每个数字</h2>
 <dl><dt>01　导入数据</dt><dd>新建工作区，选择「导入数据 → 共享单车」。也可以导入 CSV 或 SQLite。CSV 字段按文本读取，计算前检查空值、单位和数值转换。</dd>
 <dt>02　明确口径</dt><dd>比较 10 月 28 日与 29 日的租赁次数。每行代表一天的一类用户。临时和注册两组相加就是总量，不再累加总计列。</dd>
 <dt>03　检查查询</dt><dd>示例可直接前往第四步。处理自己的任务时，可让 Agent 提议 SQL。先核对统计对象、日期边界、去重和关联关系，再运行。评分备注可以记录漏算的情形，勾选后下次生成会参考最近五条评价。</dd>
-<dt>04　运行 SQL</dt><dd>执行预填查询，核对 31 天 × 2 类用户，共 62 行。点击「进入分析与交付」。如果看板只剩一天，先用「上钻一级」撤回筛选。</dd>
+<dt>04　运行 SQL</dt><dd>运行预填查询。看第一行：10 月 1 日，临时用户（rider）租了 763 次（rentals）。点击「进入分析与交付」。如果看板只剩一天，先用「上钻一级」撤回筛选。</dd>
 <dt>05　拆解与报告</dt><dd>在专题分析选择「分组差额贡献」，基期 10 月 28 日，当期 29 日，按 rider 拆分。总量减少 4,437 次，注册用户减少 3,441 次。点「加入报告」，检查筛选范围后打印为 PDF。贡献大小说明差额来自哪里，原因还需另查。</dd></dl></section>
 <section id="local-agent-service"><h2>选择运行方式</h2>
 <p><b>网页模型。</b>在「Agent API 设置」填写可信服务地址、协议、模型和密钥。服务商须允许浏览器跨域请求。起草可能发送业务信息、表结构和选定反馈，报告请求最多附带 50 行。刷新后需重新输入密钥。</p>
 <p><b>本地工作台。</b>解压 <a href="../../brief2bi.zip">部署包</a>，使用 Python 3.11+ 运行 <code>python serve.py</code>。按 README 安装 scikit-learn 和 Quarto，可在报告中评估分类器或下载排版后的 PDF。</p>
 <p><b>外部客户端。</b>从第四步导出完整项目 JSON，按 <a href="https://github.com/realrocky-z/brief2bi/blob/main/docs/AGENTS.md">MCP 接入说明</a>设置客户端。快照含未加密数据库，更新后需重新导出并重启工具进程。</p></section>
-<section id="english" lang="en"><h2>Follow the evidence</h2><p>Create a workspace → 导入数据 → 共享单车. Review the daily rider groups, run the supplied query in step 4 and verify 62 rows. In step 5, clear any drill filters. Select 分组差额贡献 and compare Oct 28 to Oct 29 by rider. Registered riders account for 3,441 of 4,437 lost rentals. Add the topic to the report and print to PDF. No API key is needed.</p></section>
+<section id="english" lang="en"><h2>Follow the evidence</h2><a href="#pulse">Pulse V2 · 36 s</a>　<a href="#tutorial">Walkthrough V2 · 74 s</a><p>Create a workspace → 导入数据 → 共享单车. Review the daily rider groups, run the supplied query in step 4 and check the first row: 763 casual rentals on October 1. In step 5, clear any drill filters. Select 分组差额贡献 and compare Oct 28 to Oct 29 by rider. Registered riders account for 3,441 of 4,437 lost rentals. Add the topic to the report and print to PDF. No API key is needed.</p></section>
 <footer><a href="index.html">返回工作台 →</a>　 <a href="https://github.com/realrocky-z/brief2bi">GitHub</a></footer></main></body></html>

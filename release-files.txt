@@ -81,6 +81,9 @@ analysis_local.py
 brief.qmd
 scripts/check_pipeline.cjs
 scripts/check_mcp.cjs
-work/quagent/walkthrough.mp4
+work/quagent/pulse-v2.mp4
+work/quagent/pulse-v2.jpg
+work/quagent/guide-v2.mp4
+work/quagent/guide-v2.jpg
 docs/RELIABILITY.md
 scripts/check_semantics.py

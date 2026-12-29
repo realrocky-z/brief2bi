@@ -12,7 +12,7 @@ Which riders accounted for a sudden fall in rentals? Inspect the SQL, click the 
 
 ![October 2012 rentals by day and rider type, from the bundled UCI Bike Sharing data](docs/board.png)
 
-[44-second walkthrough](https://realrocky-z.github.io/brief2bi/work/quagent/guide.html) · [Semantic checks and limitations](docs/RELIABILITY.md)
+[Pulse V2 · 36s / Walkthrough V2 · 74s](https://realrocky-z.github.io/brief2bi/work/quagent/guide.html) · [Semantic checks and limitations](docs/RELIABILITY.md)
 
 The web app uses a model API. MCP lets local clients share tools over an exported snapshot, not a live browser session.
 
@@ -27,7 +27,7 @@ python serve.py
 Open [the workbench](http://127.0.0.1:8773/work/quagent/) or the printed URL. No pip, Node, database server or cloud account required for the demo. The interface is primarily Chinese; the [bilingual guide](docs/GUIDE.md) matches buttons to English actions.
 
 1. **新建工作区** → create → **导入数据** → **共享单车**. Read the prefilled business question.
-2. Go straight to **④ SQL 工作台** and run the supplied query. Check **62 rows**: two rider types × 31 days.
+2. Go straight to **④ SQL 工作台** and run the supplied query. Check the first row: 763 casual rentals on October 1.
 3. Open **⑤ 分析与交付**. Click Oct 29 to see **22 rentals**. Undo with **上钻一级**. Under **专题分析**, choose **分组差额贡献** and compare Oct 28 to Oct 29 by rider. Registered riders account for **3,441 of 4,437 lost rentals**. This identifies a segment, not a cause.
 4. Choose 加入报告 to include a topic. Print to PDF online or download a Quarto PDF locally.
 
